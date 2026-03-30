@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## QMS Pilot
 
-## Getting Started
+Modernized a Next.js 16 App Router project to run fully on JavaScript, added a branded login demo, and cleaned the workspace for hand-off.
 
-First, run the development server:
+### Highlights
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **JavaScript-first**: Removed TypeScript configs, type deps, and `.ts/.tsx` files. The app now uses `.jsx/.js` everywhere.
+- **Demo login experience**: `/login` presents the QMS Pilot UI and posts to `/api/login`, which validates the demo credentials and returns JSON.
+- **Landing page CTA**: `app/page.jsx` invites users to jump into the login flow and lists the test credentials.
+- **Clean repo**: Removed duplicate scaffolds, regenerated lockfile, and verified lint/build.
+
+### Tech Stack
+
+- Next.js 16.2 (App Router, Turbopack dev)
+- React 19
+- Tailwind CSS (utility classes only – no separate config)
+- ESLint 9 with the Next.js core-web-vitals preset
+
+### Prerequisites
+
+- Node.js 20+
+- npm 10+
+
+### Install
+
+```powershell
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Available Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+npm run dev    # Start Turbopack dev server at http://localhost:3000
+npm run lint   # ESLint (core-web-vitals rules)
+npm run build  # Production build (Next.js)
+npm run start  # Serve the build output
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> **Note:** If you still see “multiple lockfiles detected,” remove the stray `C:\Users\benja\package-lock.json` or set `turbopack.root` in `next.config.mjs`.
 
-## Learn More
+### Demo Credentials
 
-To learn more about Next.js, take a look at the following resources:
+- Email / Username: `admin@example.com`
+- Password: `password`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The login API is demo-only and simply returns `{ ok: true, token: "demo-token" }` for the credentials above.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Project Structure
 
-## Deploy on Vercel
+```
+app/
+	page.jsx        # Landing page w/ CTA
+	login/page.jsx  # Login form (client component)
+	api/login/      # Route handler validating demo creds
+public/
+	...             # Static assets
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Next Steps (optional)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Replace the demo login with real authentication (e.g., NextAuth, custom backend, etc.).
+- Remove the Turbopack warning by deleting unused lockfiles or pinning `turbopack.root`.
+- Add tests (Playwright or Vitest) for the login flow once real auth exists.
